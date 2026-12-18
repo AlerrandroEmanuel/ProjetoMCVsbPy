@@ -22,6 +22,9 @@ ZONA_MORTA = 0.25
 
 FPS = 60
 
+# Cor verde para remoção pelo Chroma Key do OBS
+COR_FUNDO = (0, 255, 0)
+
 
 # ==========================================
 # INICIALIZAÇÃO
@@ -86,8 +89,8 @@ def eixo_ativo(valor):
 
 
 def mostrar_imagem(combinacao):
-    # Limpa a tela com preto antes de desenhar.
-    tela.fill((0, 0, 0))
+    # Preenche a tela com verde puro.
+    tela.fill(COR_FUNDO)
 
     # Desenha a imagem com transparência.
     tela.blit(imagens[combinacao], (0, 0))
@@ -110,69 +113,47 @@ executando = True
 
 while executando:
 
-    # Eventos da janela.
     for evento in pygame.event.get():
 
         if evento.type == pygame.QUIT:
             executando = False
 
-    # ======================================
     # GRUPO 1
-    # Face buttons, analógico direito,
-    # R3 e START.
-    # ======================================
-
     grupo1 = (
-        controle.get_button(2) or  # Cross
-        controle.get_button(1) or  # Circle
-        controle.get_button(0) or  # Triangle
-        controle.get_button(3) or  # Square
-        controle.get_button(11) or # R3
-        controle.get_button(9) or  # START
+        controle.get_button(2) or
+        controle.get_button(1) or
+        controle.get_button(0) or
+        controle.get_button(3) or
+        controle.get_button(11) or
+        controle.get_button(9) or
         eixo_ativo(controle.get_axis(2)) or
         eixo_ativo(controle.get_axis(3))
     )
 
-    # ======================================
     # GRUPO 2
-    # R1 e R2.
-    # ======================================
-
     grupo2 = (
-        controle.get_button(5) or  # R1
-        controle.get_button(7)     # R2
+        controle.get_button(5) or
+        controle.get_button(7)
     )
 
-    # ======================================
     # GRUPO 3
-    # Direcional, analógico esquerdo,
-    # L3 e SELECT.
-    # ======================================
-
     hat = controle.get_hat(0)
 
     grupo3 = (
         hat != (0, 0) or
-        controle.get_button(10) or  # L3
-        controle.get_button(8) or   # SELECT
+        controle.get_button(10) or
+        controle.get_button(8) or
         eixo_ativo(controle.get_axis(0)) or
         eixo_ativo(controle.get_axis(1))
     )
 
-    # ======================================
     # GRUPO 4
-    # L1 e L2.
-    # ======================================
-
     grupo4 = (
-        controle.get_button(4) or  # L1
-        controle.get_button(6)     # L2
+        controle.get_button(4) or
+        controle.get_button(6)
     )
 
-    # ======================================
     # MONTAGEM DA COMBINAÇÃO
-    # ======================================
-
     combinacao = (
         ("O" if grupo1 else "X") +
         ("O" if grupo2 else "X") +
@@ -180,17 +161,13 @@ while executando:
         ("O" if grupo4 else "X")
     )
 
-    # ======================================
     # ATUALIZAÇÃO DA IMAGEM
-    # ======================================
-
     if combinacao != combinacao_atual:
 
         mostrar_imagem(combinacao)
 
         combinacao_atual = combinacao
 
-    # Mantém o limite de 60 FPS.
     relogio.tick(FPS)
 
 
